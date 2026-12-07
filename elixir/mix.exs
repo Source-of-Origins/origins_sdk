@@ -1,7 +1,7 @@
 defmodule OriginsSdk.MixProject do
   use Mix.Project
 
-  @version "0.26.8"
+  @version "0.27.0"
 
   def project do
     [

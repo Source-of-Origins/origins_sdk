@@ -9,8 +9,10 @@ defmodule OriginsSdk.Libraries.Playlist do
     description: String.t() | nil,
     id: String.t(),
     item_count: integer(),
+    items: [OriginsSdk.Libraries.PlaylistItem.t()] | nil,
     title: String.t(),
     updated_at: DateTime.t(),
+    user: OriginsSdk.Accounts.User.t() | nil,
     user_id: String.t()
     }
 
@@ -19,8 +21,10 @@ defmodule OriginsSdk.Libraries.Playlist do
     :description,
     :id,
     :item_count,
+    :items,
     :title,
     :updated_at,
+    :user,
     :user_id
   ]
 
@@ -42,8 +46,10 @@ defmodule OriginsSdk.Libraries.Playlist do
       description: map["description"],
       id: map["id"],
       item_count: map["item_count"],
+      items: OriginsSdk.Libraries.PlaylistItem.from_list(map["items"]),
       title: map["title"],
       updated_at: OriginsSdk.Internal.decode_datetime(map["updated_at"]),
+      user: OriginsSdk.Accounts.User.from_json(map["user"]),
       user_id: map["user_id"]
     }
   end

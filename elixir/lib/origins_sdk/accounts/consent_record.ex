@@ -13,6 +13,7 @@ defmodule OriginsSdk.Accounts.ConsentRecord do
     kind: any(),
     method: any(),
     policy_version: String.t(),
+    profile: OriginsSdk.Identity.UserProfile.t() | nil,
     recorded_at: DateTime.t(),
     text_shown: String.t(),
     user_agent: String.t() | nil
@@ -27,6 +28,7 @@ defmodule OriginsSdk.Accounts.ConsentRecord do
     :kind,
     :method,
     :policy_version,
+    :profile,
     :recorded_at,
     :text_shown,
     :user_agent
@@ -54,6 +56,7 @@ defmodule OriginsSdk.Accounts.ConsentRecord do
       kind: map["kind"],
       method: map["method"],
       policy_version: map["policy_version"],
+      profile: OriginsSdk.Identity.UserProfile.from_json(map["profile"]),
       recorded_at: OriginsSdk.Internal.decode_datetime(map["recorded_at"]),
       text_shown: map["text_shown"],
       user_agent: map["user_agent"]

@@ -8,8 +8,11 @@ defmodule OriginsSdk.Apps.ProgramTest do
     coach_conversation_id: String.t() | nil,
     created_at: DateTime.t(),
     id: String.t(),
+    memories: [OriginsSdk.AgentClient.Block.t()] | nil,
     name: String.t(),
+    program: OriginsSdk.Apps.App.t() | nil,
     program_id: String.t(),
+    test_user: OriginsSdk.Accounts.User.t() | nil,
     test_user_id: String.t() | nil,
     updated_at: DateTime.t()
     }
@@ -18,8 +21,11 @@ defmodule OriginsSdk.Apps.ProgramTest do
     :coach_conversation_id,
     :created_at,
     :id,
+    :memories,
     :name,
+    :program,
     :program_id,
+    :test_user,
     :test_user_id,
     :updated_at
   ]
@@ -41,8 +47,11 @@ defmodule OriginsSdk.Apps.ProgramTest do
       coach_conversation_id: map["coach_conversation_id"],
       created_at: OriginsSdk.Internal.decode_datetime(map["created_at"]),
       id: map["id"],
+      memories: OriginsSdk.AgentClient.Block.from_list(map["memories"]),
       name: map["name"],
+      program: OriginsSdk.Apps.App.from_json(map["program"]),
       program_id: map["program_id"],
+      test_user: OriginsSdk.Accounts.User.from_json(map["test_user"]),
       test_user_id: map["test_user_id"],
       updated_at: OriginsSdk.Internal.decode_datetime(map["updated_at"])
     }

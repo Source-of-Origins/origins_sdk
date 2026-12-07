@@ -7,6 +7,7 @@ defmodule OriginsSdk.Libraries.GithubConnection do
   @type t :: %__MODULE__{
     connected_by_user_id: String.t() | nil,
     created_at: DateTime.t(),
+    entity_profile: OriginsSdk.Identity.OriginEntity.t() | nil,
     entity_profile_id: String.t(),
     github_account_login: String.t(),
     github_account_type: any(),
@@ -19,6 +20,7 @@ defmodule OriginsSdk.Libraries.GithubConnection do
   defstruct [
     :connected_by_user_id,
     :created_at,
+    :entity_profile,
     :entity_profile_id,
     :github_account_login,
     :github_account_type,
@@ -44,6 +46,7 @@ defmodule OriginsSdk.Libraries.GithubConnection do
     %__MODULE__{
       connected_by_user_id: map["connected_by_user_id"],
       created_at: OriginsSdk.Internal.decode_datetime(map["created_at"]),
+      entity_profile: OriginsSdk.Identity.OriginEntity.from_json(map["entity_profile"]),
       entity_profile_id: map["entity_profile_id"],
       github_account_login: map["github_account_login"],
       github_account_type: map["github_account_type"],

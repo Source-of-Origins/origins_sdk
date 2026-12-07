@@ -27,7 +27,7 @@ defmodule OriginsSdk.Agent do
   alias OriginsSdk.Agent.UploadChatAttachment
 
   @doc """
-  Public chat with an Origin (brand or avatar) using Letta agents
+  Public chat with an Origin (brand or avatar)
 
   ## Options
     * `:fields` — required. The fields to return; a nested embedded or
@@ -141,7 +141,7 @@ defmodule OriginsSdk.Agent do
 
 
   @doc """
-  Find the root conversation for an Origin and user/session (with Letta agent)
+  Find the root conversation for an Origin and user/session (with its agent)
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
@@ -198,7 +198,7 @@ defmodule OriginsSdk.Agent do
 
 
   @doc """
-  Get conversation history from Letta agent
+  Get a conversation's chat history
 
   ## Options
     * `:fields` — required. The fields to return; a nested embedded or

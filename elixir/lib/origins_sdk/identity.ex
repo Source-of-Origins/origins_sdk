@@ -1148,7 +1148,7 @@ defmodule OriginsSdk.Identity do
 
 
   @doc """
-  Update profile config without triggering Letta folder provisioning
+  Update only the public profile, appearance, chat config and visibility fields
 
   `identity` picks the record, as one of:
     * the `id` value

@@ -13,10 +13,12 @@ defmodule OriginsSdk.Identity.OriginEntityStaffMembership do
     invited_by: String.t() | nil,
     invited_email: String.t() | nil,
     joined_at: DateTime.t(),
+    origin_entity: OriginsSdk.Identity.OriginEntity.t() | nil,
     origin_entity_id: String.t(),
     role: any(),
     status: any(),
     updated_at: DateTime.t(),
+    user: OriginsSdk.Accounts.User.t() | nil,
     user_id: String.t() | nil
     }
 
@@ -29,10 +31,12 @@ defmodule OriginsSdk.Identity.OriginEntityStaffMembership do
     :invited_by,
     :invited_email,
     :joined_at,
+    :origin_entity,
     :origin_entity_id,
     :role,
     :status,
     :updated_at,
+    :user,
     :user_id
   ]
 
@@ -58,10 +62,12 @@ defmodule OriginsSdk.Identity.OriginEntityStaffMembership do
       invited_by: map["invited_by"],
       invited_email: map["invited_email"],
       joined_at: OriginsSdk.Internal.decode_datetime(map["joined_at"]),
+      origin_entity: OriginsSdk.Identity.OriginEntity.from_json(map["origin_entity"]),
       origin_entity_id: map["origin_entity_id"],
       role: map["role"],
       status: map["status"],
       updated_at: OriginsSdk.Internal.decode_datetime(map["updated_at"]),
+      user: OriginsSdk.Accounts.User.from_json(map["user"]),
       user_id: map["user_id"]
     }
   end

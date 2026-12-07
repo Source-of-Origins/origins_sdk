@@ -6,12 +6,14 @@ defmodule OriginsSdk.Apps.AssessmentResponse do
 
   @type t :: %__MODULE__{
     answers: map() | nil,
+    app: OriginsSdk.Apps.App.t() | nil,
     app_id: String.t(),
     attribution: map() | nil,
     completed_at: DateTime.t() | nil,
     created_at: DateTime.t(),
     current_node: String.t() | nil,
     email: String.t() | nil,
+    enrollment: OriginsSdk.Apps.CourseEnrollment.t() | nil,
     enrollment_id: String.t() | nil,
     full_name: String.t() | nil,
     graph_snapshot_edges: list() | nil,
@@ -27,12 +29,14 @@ defmodule OriginsSdk.Apps.AssessmentResponse do
 
   defstruct [
     :answers,
+    :app,
     :app_id,
     :attribution,
     :completed_at,
     :created_at,
     :current_node,
     :email,
+    :enrollment,
     :enrollment_id,
     :full_name,
     :graph_snapshot_edges,
@@ -61,12 +65,14 @@ defmodule OriginsSdk.Apps.AssessmentResponse do
   def from_json(map) when is_map(map) do
     %__MODULE__{
       answers: map["answers"],
+      app: OriginsSdk.Apps.App.from_json(map["app"]),
       app_id: map["app_id"],
       attribution: map["attribution"],
       completed_at: OriginsSdk.Internal.decode_datetime(map["completed_at"]),
       created_at: OriginsSdk.Internal.decode_datetime(map["created_at"]),
       current_node: map["current_node"],
       email: map["email"],
+      enrollment: OriginsSdk.Apps.CourseEnrollment.from_json(map["enrollment"]),
       enrollment_id: map["enrollment_id"],
       full_name: map["full_name"],
       graph_snapshot_edges: map["graph_snapshot_edges"],

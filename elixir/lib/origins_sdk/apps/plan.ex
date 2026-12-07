@@ -5,6 +5,7 @@ defmodule OriginsSdk.Apps.Plan do
   """
 
   @type t :: %__MODULE__{
+    apps: [OriginsSdk.Apps.App.t()] | nil,
     id: String.t(),
     name: String.t(),
     retired_at: DateTime.t() | nil,
@@ -14,6 +15,7 @@ defmodule OriginsSdk.Apps.Plan do
     }
 
   defstruct [
+    :apps,
     :id,
     :name,
     :retired_at,
@@ -36,6 +38,7 @@ defmodule OriginsSdk.Apps.Plan do
 
   def from_json(map) when is_map(map) do
     %__MODULE__{
+      apps: OriginsSdk.Apps.App.from_list(map["apps"]),
       id: map["id"],
       name: map["name"],
       retired_at: OriginsSdk.Internal.decode_datetime(map["retired_at"]),

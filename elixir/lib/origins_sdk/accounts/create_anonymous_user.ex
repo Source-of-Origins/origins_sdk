@@ -20,26 +20,5 @@ defmodule OriginsSdk.Accounts.CreateAnonymousUser do
     end
   end
 
-  defmodule Metadata do
-    @moduledoc "Metadata returned alongside `create_anonymous_user` on success."
-
-    @type t :: %__MODULE__{
-            token: String.t()
-        }
-
-    defstruct [:token]
-
-    @doc "All metadata field atoms."
-    def fields, do: ~w(token)a
-
-    @doc false
-    @spec from_json(map() | nil) :: t() | nil
-    def from_json(nil), do: nil
-    def from_json(map) when is_map(map) do
-      %__MODULE__{
-          token: map["token"]
-      }
-    end
-  end
 
 end

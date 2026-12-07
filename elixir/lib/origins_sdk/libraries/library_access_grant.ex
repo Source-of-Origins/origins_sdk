@@ -6,16 +6,20 @@ defmodule OriginsSdk.Libraries.LibraryAccessGrant do
 
   @type t :: %__MODULE__{
     created_at: DateTime.t(),
+    grantee_origin_entity: OriginsSdk.Identity.OriginEntity.t() | nil,
     grantee_origin_entity_id: String.t(),
     id: String.t(),
+    library: OriginsSdk.Libraries.Library.t() | nil,
     library_id: String.t(),
     updated_at: DateTime.t()
     }
 
   defstruct [
     :created_at,
+    :grantee_origin_entity,
     :grantee_origin_entity_id,
     :id,
+    :library,
     :library_id,
     :updated_at
   ]
@@ -35,8 +39,10 @@ defmodule OriginsSdk.Libraries.LibraryAccessGrant do
   def from_json(map) when is_map(map) do
     %__MODULE__{
       created_at: OriginsSdk.Internal.decode_datetime(map["created_at"]),
+      grantee_origin_entity: OriginsSdk.Identity.OriginEntity.from_json(map["grantee_origin_entity"]),
       grantee_origin_entity_id: map["grantee_origin_entity_id"],
       id: map["id"],
+      library: OriginsSdk.Libraries.Library.from_json(map["library"]),
       library_id: map["library_id"],
       updated_at: OriginsSdk.Internal.decode_datetime(map["updated_at"])
     }

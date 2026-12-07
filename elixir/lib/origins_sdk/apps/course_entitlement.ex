@@ -9,9 +9,11 @@ defmodule OriginsSdk.Apps.CourseEntitlement do
     ended_at: DateTime.t() | nil,
     granted_at: DateTime.t(),
     id: String.t(),
+    plan: OriginsSdk.Apps.Plan.t() | nil,
     plan_id: String.t() | nil,
     scope: any(),
     tier: String.t(),
+    user: OriginsSdk.Accounts.User.t() | nil,
     user_id: String.t()
     }
 
@@ -20,9 +22,11 @@ defmodule OriginsSdk.Apps.CourseEntitlement do
     :ended_at,
     :granted_at,
     :id,
+    :plan,
     :plan_id,
     :scope,
     :tier,
+    :user,
     :user_id
   ]
 
@@ -44,9 +48,11 @@ defmodule OriginsSdk.Apps.CourseEntitlement do
       ended_at: OriginsSdk.Internal.decode_datetime(map["ended_at"]),
       granted_at: OriginsSdk.Internal.decode_datetime(map["granted_at"]),
       id: map["id"],
+      plan: OriginsSdk.Apps.Plan.from_json(map["plan"]),
       plan_id: map["plan_id"],
       scope: map["scope"],
       tier: map["tier"],
+      user: OriginsSdk.Accounts.User.from_json(map["user"]),
       user_id: map["user_id"]
     }
   end

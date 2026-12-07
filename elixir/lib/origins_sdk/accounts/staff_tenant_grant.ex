@@ -9,8 +9,10 @@ defmodule OriginsSdk.Accounts.StaffTenantGrant do
     granted_at: DateTime.t(),
     id: String.t(),
     revoked_at: DateTime.t() | nil,
+    tenant: OriginsSdk.Accounts.Tenant.t() | nil,
     tenant_id: String.t(),
     updated_at: DateTime.t(),
+    user: OriginsSdk.Accounts.User.t() | nil,
     user_id: String.t()
     }
 
@@ -19,8 +21,10 @@ defmodule OriginsSdk.Accounts.StaffTenantGrant do
     :granted_at,
     :id,
     :revoked_at,
+    :tenant,
     :tenant_id,
     :updated_at,
+    :user,
     :user_id
   ]
 
@@ -42,8 +46,10 @@ defmodule OriginsSdk.Accounts.StaffTenantGrant do
       granted_at: OriginsSdk.Internal.decode_datetime(map["granted_at"]),
       id: map["id"],
       revoked_at: OriginsSdk.Internal.decode_datetime(map["revoked_at"]),
+      tenant: OriginsSdk.Accounts.Tenant.from_json(map["tenant"]),
       tenant_id: map["tenant_id"],
       updated_at: OriginsSdk.Internal.decode_datetime(map["updated_at"]),
+      user: OriginsSdk.Accounts.User.from_json(map["user"]),
       user_id: map["user_id"]
     }
   end

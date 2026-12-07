@@ -64,6 +64,7 @@ defmodule OriginsSdk.Apps do
   alias OriginsSdk.Apps.ListAppsForOriginAndType
   alias OriginsSdk.Apps.ListAssessmentResponsesForEnrollment
   alias OriginsSdk.Apps.ListBlocks
+  alias OriginsSdk.Apps.ListMemberPurchases
   alias OriginsSdk.Apps.ListMyEntitlements
   alias OriginsSdk.Apps.ListPlans
   alias OriginsSdk.Apps.ListProgramTests
@@ -79,6 +80,7 @@ defmodule OriginsSdk.Apps do
   alias OriginsSdk.Apps.Plan
   alias OriginsSdk.Apps.ProgramTest
   alias OriginsSdk.Apps.PublishApp
+  alias OriginsSdk.Apps.Purchase
   alias OriginsSdk.Apps.ReactivateEnrollment
   alias OriginsSdk.Apps.RegeneratePersonalization
   alias OriginsSdk.Apps.RestoreAppVersion
@@ -1414,6 +1416,32 @@ defmodule OriginsSdk.Apps do
 
 
   @doc """
+  One member's payments, oldest first.
+
+  ## Options
+    * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+  """
+  def list_member_purchases(%ListMemberPurchases.Input{} = input, opts \\ []) do
+    fields = normalize_fields(opts[:fields] || :all, Purchase)
+
+    payload =
+      %{
+        "action" => "list_member_purchases",
+        "input" => ListMemberPurchases.Input.to_json(input),
+        "fields" => encode_fields(fields)
+      }
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, &Purchase.from_list/1, nil)
+    end
+  end
+
+
+  @doc """
   Every live entitlement the reading learner holds, app-level and plan-level.
 
   ## Options
@@ -1915,7 +1943,7 @@ defmodule OriginsSdk.Apps do
 
 
   @doc """
-  Send a chat message to the expert page's persistent Letta agent
+  Send a chat message to the expert page's persistent agent
 
   ## Options
     * `:fields` — passthrough field list; omitted from the request unless given.

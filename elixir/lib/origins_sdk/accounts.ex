@@ -37,6 +37,7 @@ defmodule OriginsSdk.Accounts do
   alias OriginsSdk.Accounts.ListTenantStripePrices
   alias OriginsSdk.Accounts.ListWaitlistEntries
   alias OriginsSdk.Accounts.RecordConsent
+  alias OriginsSdk.Accounts.RecordConsentForUser
   alias OriginsSdk.Accounts.RegisterWithInvitation
   alias OriginsSdk.Accounts.RegisterWithPassword
   alias OriginsSdk.Accounts.RejectWaitlistEntry
@@ -121,13 +122,13 @@ defmodule OriginsSdk.Accounts do
 
 
   @doc """
-  Provision an anonymous, passwordless user, minted a JWT the browser uses to
-  act as a real — if anonymous — principal that owns whatever it creates.
+  Provision an anonymous, passwordless user: a real — if anonymous —
+  principal that owns whatever it creates. No session comes back; the
+  person gets one by opening their sign-in link.
   Created in a caller-supplied tenant (pass `tenant:`), so ownership reads on
-  tenant-scoped resources line up. Mints a token only for a new account: an
-  email that already has a guest account fails with an error on `email`,
-  one owned by a registered account fails too, and neither mints a token.
-  A later `:register_with_password` with the same email
+  tenant-scoped resources line up. An email that already has a guest account
+  fails with an error on `email`, and one owned by a registered account fails
+  too. A later `:register_with_password` with the same email
   upgrades the row in place, carrying its data over. An optional
   `display_name` lands in `raw_user_meta_data`, where the `user_profiles`
   trigger reads it.
@@ -140,7 +141,6 @@ defmodule OriginsSdk.Accounts do
     * `:client` — `%OriginsSdk.Client{}` override.
   """
   def create_anonymous_user(%CreateAnonymousUser.Input{} = input, opts \\ []) do
-    metadata_fields = opts[:metadata_fields] || CreateAnonymousUser.Metadata.fields()
     fields = normalize_fields(opts[:fields] || :all, User)
 
     payload =
@@ -149,17 +149,16 @@ defmodule OriginsSdk.Accounts do
         "input" => CreateAnonymousUser.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
-      |> Map.put("metadata_fields", Enum.map(metadata_fields, &Atom.to_string/1))
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
-      decode_action_response(body, &User.from_json/1, &CreateAnonymousUser.Metadata.from_json/1)
+      decode_action_response(body, &User.from_json/1, nil)
     end
   end
 
 
   @doc """
-  A Stripe Checkout URL subscribing this tenant to the given plan Price.
+  A Stripe Checkout URL subscribing this tenant to the given plan.
 
   ## Options
     * `:fields` — passthrough field list; omitted from the request unless given.
@@ -937,6 +936,34 @@ defmodule OriginsSdk.Accounts do
       %{
         "action" => "record_consent",
         "input" => RecordConsent.Input.to_json(input),
+        "fields" => encode_fields(fields)
+      }
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, &ConsentRecord.from_json/1, nil)
+    end
+  end
+
+
+  @doc """
+  A tenant's backend files a box for one of its members, e.g. one ticked
+  at sign-up before the person has opened their sign-in link.
+  
+
+  ## Options
+    * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+  """
+  def record_consent_for_user(%RecordConsentForUser.Input{} = input, opts \\ []) do
+    fields = normalize_fields(opts[:fields] || :all, ConsentRecord)
+
+    payload =
+      %{
+        "action" => "record_consent_for_user",
+        "input" => RecordConsentForUser.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
       |> maybe_put("tenant", opts[:tenant])

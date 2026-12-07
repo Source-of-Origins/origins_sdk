@@ -20,8 +20,10 @@ defmodule OriginsSdk.Apps.App do
     is_published: boolean() | nil,
     markdoc_content: String.t(),
     meta: map() | nil,
+    origin_entity: OriginsSdk.Identity.OriginEntity.t() | nil,
     origin_entity_id: String.t(),
     page_type: String.t(),
+    programs: [OriginsSdk.Apps.App.t()] | nil,
     slug: String.t(),
     source: String.t(),
     title: String.t() | nil,
@@ -44,8 +46,10 @@ defmodule OriginsSdk.Apps.App do
     :is_published,
     :markdoc_content,
     :meta,
+    :origin_entity,
     :origin_entity_id,
     :page_type,
+    :programs,
     :slug,
     :source,
     :title,
@@ -58,7 +62,7 @@ defmodule OriginsSdk.Apps.App do
   def primitive_fields, do: @primitive_fields
 
   @doc "Every field as the server's field selector wants it: nested embedded and typed-struct attributes carry their own field lists."
-  def field_tree, do: [{:agent_public, [:name, :starters, :welcome_message]}, {:assessment_graph, [{:edges, [:condition_field, :condition_op, :condition_type, :condition_value, :source, :target]}, {:nodes, [:description, :highlight, :id, :kind, :loading_bars, :max, :min, {:options, [:label, :route, :segment, :value]}, :required, {:sliders, [:high_label, :id, :label, :low_label, :max, :min]}, :subtitle, :summary_items, :title, :type, :weight]}, :start_node]}, {:authoring_document, [:blocks, :config, :errors, :page_type]}, :cover_image_url, :created_at, {:example_briefing, [:date, :generated_at, {:pages, [:body]}, :read_at, :session_id]}, :generation_error, :generation_format, :generation_prompt, :generation_status, :has_agent_state, :id, :is_published, :markdoc_content, :meta, :origin_entity_id, :page_type, :slug, :source, :title, :updated_at]
+  def field_tree, do: [{:agent_public, [:name, :starters, :welcome_message]}, :cover_image_url, :created_at, :generation_error, :generation_format, :generation_prompt, :generation_status, :has_agent_state, :id, :is_published, :markdoc_content, :meta, :origin_entity_id, :page_type, :slug, :source, :title, :updated_at, {:assessment_graph, [{:edges, [:condition_field, :condition_op, :condition_type, :condition_value, :source, :target]}, {:nodes, [:description, :highlight, :id, :kind, :loading_bars, :max, :min, {:options, [:label, :route, :segment, :value]}, :required, {:sliders, [:high_label, :id, :label, :low_label, :max, :min]}, :subtitle, :summary_items, :title, :type, :weight]}, :start_node]}, {:authoring_document, [:blocks, :config, :errors, :page_type]}, {:example_briefing, [:date, :generated_at, {:pages, [:body]}, :read_at, :session_id]}]
 
   @doc false
   @spec from_json(map() | nil) :: t() | nil
@@ -81,8 +85,10 @@ defmodule OriginsSdk.Apps.App do
       is_published: map["is_published"],
       markdoc_content: map["markdoc_content"],
       meta: map["meta"],
+      origin_entity: OriginsSdk.Identity.OriginEntity.from_json(map["origin_entity"]),
       origin_entity_id: map["origin_entity_id"],
       page_type: map["page_type"],
+      programs: OriginsSdk.Apps.App.from_list(map["programs"]),
       slug: map["slug"],
       source: map["source"],
       title: map["title"],

@@ -10,6 +10,7 @@ defmodule OriginsSdk.Messaging.ChatBinding do
     created_at: DateTime.t(),
     id: String.t(),
     notes: String.t() | nil,
+    origin_entity: OriginsSdk.Identity.OriginEntity.t() | nil,
     origin_entity_id: String.t(),
     prospect_labels: map(),
     updated_at: DateTime.t()
@@ -21,6 +22,7 @@ defmodule OriginsSdk.Messaging.ChatBinding do
     :created_at,
     :id,
     :notes,
+    :origin_entity,
     :origin_entity_id,
     :prospect_labels,
     :updated_at
@@ -45,6 +47,7 @@ defmodule OriginsSdk.Messaging.ChatBinding do
       created_at: OriginsSdk.Internal.decode_datetime(map["created_at"]),
       id: map["id"],
       notes: map["notes"],
+      origin_entity: OriginsSdk.Identity.OriginEntity.from_json(map["origin_entity"]),
       origin_entity_id: map["origin_entity_id"],
       prospect_labels: map["prospect_labels"],
       updated_at: OriginsSdk.Internal.decode_datetime(map["updated_at"])

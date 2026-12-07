@@ -15,6 +15,8 @@ defmodule OriginsSdk.Identity.SetupProgress do
     is_completed: boolean() | nil,
     metadata: map() | nil,
     onboarding_mode: String.t() | nil,
+    origin_entities: [OriginsSdk.Identity.OriginEntity.t()] | nil,
+    origin_entity: OriginsSdk.Identity.OriginEntity.t() | nil,
     origin_entity_id: String.t() | nil,
     social_media_links: map() | nil,
     updated_at: DateTime.t()
@@ -31,6 +33,8 @@ defmodule OriginsSdk.Identity.SetupProgress do
     :is_completed,
     :metadata,
     :onboarding_mode,
+    :origin_entities,
+    :origin_entity,
     :origin_entity_id,
     :social_media_links,
     :updated_at
@@ -60,6 +64,8 @@ defmodule OriginsSdk.Identity.SetupProgress do
       is_completed: map["is_completed"],
       metadata: map["metadata"],
       onboarding_mode: map["onboarding_mode"],
+      origin_entities: OriginsSdk.Identity.OriginEntity.from_list(map["origin_entities"]),
+      origin_entity: OriginsSdk.Identity.OriginEntity.from_json(map["origin_entity"]),
       origin_entity_id: map["origin_entity_id"],
       social_media_links: map["social_media_links"],
       updated_at: OriginsSdk.Internal.decode_datetime(map["updated_at"])
