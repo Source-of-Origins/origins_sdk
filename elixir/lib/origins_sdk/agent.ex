@@ -12,6 +12,7 @@ defmodule OriginsSdk.Agent do
   alias OriginsSdk.Agent.Conversation
   alias OriginsSdk.Agent.CountUserMessages
   alias OriginsSdk.Agent.CreateConversation
+  alias OriginsSdk.Agent.EnqueueSystemReminder
   alias OriginsSdk.Agent.FindRootConversation
   alias OriginsSdk.Agent.GenerateChatSuggestions
   alias OriginsSdk.Agent.GetConversationHistory
@@ -22,6 +23,7 @@ defmodule OriginsSdk.Agent do
   alias OriginsSdk.Agent.MarkConversationReviewed
   alias OriginsSdk.Agent.PresignStorageUrl
   alias OriginsSdk.Agent.PreviewChat
+  alias OriginsSdk.Agent.SystemReminder
   alias OriginsSdk.Agent.TurnState
   alias OriginsSdk.Agent.UpdateConversation
   alias OriginsSdk.Agent.UploadChatAttachment
@@ -136,6 +138,32 @@ defmodule OriginsSdk.Agent do
 
     with {:ok, body} <- Client.run(payload, opts) do
       decode_action_response(body, &Conversation.from_json/1, nil)
+    end
+  end
+
+
+  @doc """
+  Queue one line for a learner's next coach turn on an origin.
+
+  ## Options
+    * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+  """
+  def enqueue_system_reminder(%EnqueueSystemReminder.Input{} = input, opts \\ []) do
+    fields = normalize_fields(opts[:fields] || :all, SystemReminder)
+
+    payload =
+      %{
+        "action" => "enqueue_system_reminder",
+        "input" => EnqueueSystemReminder.Input.to_json(input),
+        "fields" => encode_fields(fields)
+      }
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, &SystemReminder.from_json/1, nil)
     end
   end
 
@@ -264,6 +292,8 @@ defmodule OriginsSdk.Agent do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -277,6 +307,8 @@ defmodule OriginsSdk.Agent do
         "input" => ListConversations.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -290,6 +322,8 @@ defmodule OriginsSdk.Agent do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -303,6 +337,8 @@ defmodule OriginsSdk.Agent do
         "input" => ListFlaggedConversations.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -316,6 +352,8 @@ defmodule OriginsSdk.Agent do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -329,6 +367,8 @@ defmodule OriginsSdk.Agent do
         "input" => ListMyConversations.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do

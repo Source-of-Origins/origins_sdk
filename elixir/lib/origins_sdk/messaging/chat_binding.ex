@@ -13,6 +13,7 @@ defmodule OriginsSdk.Messaging.ChatBinding do
     origin_entity: OriginsSdk.Identity.OriginEntity.t() | nil,
     origin_entity_id: String.t(),
     prospect_labels: map(),
+    prospect_phones: list(),
     updated_at: DateTime.t()
     }
 
@@ -25,6 +26,7 @@ defmodule OriginsSdk.Messaging.ChatBinding do
     :origin_entity,
     :origin_entity_id,
     :prospect_labels,
+    :prospect_phones,
     :updated_at
   ]
 
@@ -34,7 +36,7 @@ defmodule OriginsSdk.Messaging.ChatBinding do
   def primitive_fields, do: @primitive_fields
 
   @doc "Every field as the server's field selector wants it: nested embedded and typed-struct attributes carry their own field lists."
-  def field_tree, do: [:bound_at, :chat_guid, :created_at, :id, :notes, :origin_entity_id, :prospect_labels, :updated_at]
+  def field_tree, do: [:bound_at, :chat_guid, :created_at, :id, :notes, :origin_entity_id, :prospect_labels, :updated_at, :prospect_phones]
 
   @doc false
   @spec from_json(map() | nil) :: t() | nil
@@ -50,6 +52,7 @@ defmodule OriginsSdk.Messaging.ChatBinding do
       origin_entity: OriginsSdk.Identity.OriginEntity.from_json(map["origin_entity"]),
       origin_entity_id: map["origin_entity_id"],
       prospect_labels: map["prospect_labels"],
+      prospect_phones: map["prospect_phones"],
       updated_at: OriginsSdk.Internal.decode_datetime(map["updated_at"])
     }
   end

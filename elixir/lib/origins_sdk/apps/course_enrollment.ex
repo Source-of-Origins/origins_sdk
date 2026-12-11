@@ -21,6 +21,7 @@ defmodule OriginsSdk.Apps.CourseEnrollment do
     entered_session_ids: list(),
     id: String.t(),
     libraries: [OriginsSdk.Libraries.Library.t()] | nil,
+    program_created_at: DateTime.t() | nil,
     reactivated_at: DateTime.t() | nil,
     settings: map() | nil,
     status: any(),
@@ -49,6 +50,7 @@ defmodule OriginsSdk.Apps.CourseEnrollment do
     :entered_session_ids,
     :id,
     :libraries,
+    :program_created_at,
     :reactivated_at,
     :settings,
     :status,
@@ -60,13 +62,13 @@ defmodule OriginsSdk.Apps.CourseEnrollment do
     :user_id
   ]
 
-  @primitive_fields ~w(app_id assessment_answers character_id created_at current_personalization_id current_phase_id current_phase_started_at current_session_id enrolled_at entered_session_ids id reactivated_at settings status streak_count streak_last_date unlocked updated_at user_id)a
+  @primitive_fields ~w(app_id assessment_answers character_id created_at current_personalization_id current_phase_id current_phase_started_at current_session_id enrolled_at entered_session_ids id program_created_at reactivated_at settings status streak_count streak_last_date unlocked updated_at user_id)a
 
   @doc "All primitive field atoms — used when caller passes `fields: :all`."
   def primitive_fields, do: @primitive_fields
 
   @doc "Every field as the server's field selector wants it: nested embedded and typed-struct attributes carry their own field lists."
-  def field_tree, do: [:app_id, :assessment_answers, :character_id, :created_at, :current_personalization_id, :current_phase_id, :current_phase_started_at, :current_session_id, :enrolled_at, :entered_session_ids, :id, :reactivated_at, :settings, :status, :streak_count, :streak_last_date, :unlocked, :updated_at, :user_id, {:course, [assessment_launches: [:activity_id, :app_id], enrollment: [:current_phase_id, :current_phase_started_at, :current_session_id, :enrolled_at, :entered_session_ids, :id, :settings, :status, :streak_count, :streak_last_date], gated_course: [{:activities, [{:assessment, [:app]}, :availability, :body, :content, {:contributors, [:avatar_url, :bio, :name, :ref, :role]}, :duration, :icon, :id, :image, :kind, :label, :mode, {:opens, [:after, :any_of, :at_least, :delay, :every]}, :optional, :phase, {:prompts, [:id, :kind, :label, :max, :min, :options, :order, :required]}, :recurrence, :session, :source_course, {:steps, [:body, :content, :duration, :id, :order, {:prompts, [:id, :kind, :label, :max, :min, :options, :order, :required]}, :required, :title]}, :title, {:video, [:caption, :path]}]}, :briefing_enabled, {:config, [:accent, :accent_foreground, :background, :border, :card, :card_foreground, :foreground, :gated, :gated_default_tab, :head, :logo, :name, :primary, :primary_foreground, :purchase_url, :segment, :streaks, :unit_label, :video_accent, :video_captions]}, {:contributors, [:avatar_url, :bio, :name, :ref, :role]}, :outcomes, {:phases, [:description, :id, :title, :weeks]}, {:sessions, [:description, :id, :index, {:opens, [:after, :any_of, :at_least, :delay, :every]}, :optional, :phase_id, :title]}, :source_libraries, {:transitions, [:at, :between, :body, :id, :title]}, :unit_label], state: [:available, :complete, :item_id, :progress, {:unlocks_when, [:activity_ids, :date, :reason, :type]}]]}]
+  def field_tree, do: [:app_id, :assessment_answers, :character_id, :created_at, :current_personalization_id, :current_phase_id, :current_phase_started_at, :current_session_id, :enrolled_at, :entered_session_ids, :id, :program_created_at, :reactivated_at, :settings, :status, :streak_count, :streak_last_date, :unlocked, :updated_at, :user_id, {:course, [assessment_launches: [:activity_id, :app_id], enrollment: [:current_phase_id, :current_phase_started_at, :current_session_id, :enrolled_at, :entered_session_ids, :id, :settings, :status, :streak_count, :streak_last_date], gated_course: [{:activities, [{:assessment, [:app]}, :availability, :body, :content, {:contributors, [:avatar_url, :bio, :name, :ref, :role]}, :duration, :icon, :id, :image, :kind, :label, :mode, {:opens, [:after, :any_of, :at_least, :delay, :every]}, :optional, :phase, {:prompts, [:id, :kind, :label, :max, :min, :options, :order, :required]}, :recurrence, :session, :source_course, {:steps, [:body, :content, :duration, :id, :order, {:prompts, [:id, :kind, :label, :max, :min, :options, :order, :required]}, :required, :title]}, :title, {:video, [:caption, :path]}]}, :briefing_enabled, {:config, [:accent, :accent_foreground, :background, :border, :card, :card_foreground, :foreground, :gated, :gated_default_tab, :head, :logo, :name, :primary, :primary_foreground, :purchase_url, :segment, :streaks, :unit_label, :video_accent, :video_captions]}, {:contributors, [:avatar_url, :bio, :name, :ref, :role]}, :outcomes, {:phases, [:description, :id, :title, :weeks]}, {:sessions, [:description, :id, :index, {:opens, [:after, :any_of, :at_least, :delay, :every]}, :optional, :phase_id, :title]}, :source_libraries, {:transitions, [:at, :between, :body, :id, :title]}, :unit_label], state: [:available, :complete, :item_id, :progress, {:unlocks_when, [:activity_ids, :date, :reason, :type]}]]}]
 
   @doc false
   @spec from_json(map() | nil) :: t() | nil
@@ -90,6 +92,7 @@ defmodule OriginsSdk.Apps.CourseEnrollment do
       entered_session_ids: map["entered_session_ids"],
       id: map["id"],
       libraries: OriginsSdk.Libraries.Library.from_list(map["libraries"]),
+      program_created_at: OriginsSdk.Internal.decode_datetime(map["program_created_at"]),
       reactivated_at: OriginsSdk.Internal.decode_datetime(map["reactivated_at"]),
       settings: map["settings"],
       status: map["status"],

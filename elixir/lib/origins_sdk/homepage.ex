@@ -71,6 +71,8 @@ defmodule OriginsSdk.Homepage do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -84,6 +86,8 @@ defmodule OriginsSdk.Homepage do
         "input" => ListHomepageCards.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do

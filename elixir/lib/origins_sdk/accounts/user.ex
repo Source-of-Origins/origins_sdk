@@ -24,6 +24,7 @@ defmodule OriginsSdk.Accounts.User do
     last_sign_in_at: DateTime.t() | nil,
     lifetime_value_cents: integer(),
     longest_streak: integer() | nil,
+    member_status: any() | nil,
     name: String.t() | nil,
     origin_entities: [OriginsSdk.Identity.OriginEntity.t()] | nil,
     origin_entity_memberships: [OriginsSdk.Identity.OriginEntityStaffMembership.t()] | nil,
@@ -32,6 +33,8 @@ defmodule OriginsSdk.Accounts.User do
     phone_confirmed_at: DateTime.t() | nil,
     plan_name: String.t() | nil,
     profile: OriginsSdk.Identity.UserProfile.t() | nil,
+    program_progress: list() | nil,
+    program_story: list() | nil,
     raw_app_meta_data: map() | nil,
     raw_user_meta_data: map() | nil,
     reauthentication_sent_at: DateTime.t() | nil,
@@ -64,6 +67,7 @@ defmodule OriginsSdk.Accounts.User do
     :last_sign_in_at,
     :lifetime_value_cents,
     :longest_streak,
+    :member_status,
     :name,
     :origin_entities,
     :origin_entity_memberships,
@@ -72,6 +76,8 @@ defmodule OriginsSdk.Accounts.User do
     :phone_confirmed_at,
     :plan_name,
     :profile,
+    :program_progress,
+    :program_story,
     :raw_app_meta_data,
     :raw_user_meta_data,
     :reauthentication_sent_at,
@@ -90,7 +96,7 @@ defmodule OriginsSdk.Accounts.User do
   def primitive_fields, do: @primitive_fields
 
   @doc "Every field as the server's field selector wants it: nested embedded and typed-struct attributes carry their own field lists."
-  def field_tree, do: [:aud, :banned_until, :confirmation_sent_at, :confirmed_at, :created_at, :current_streak, :deleted_at, :email, :email_confirmed_at, :flagged_conversation_count, :id, :instance_id, :invited_at, :is_creator, :is_super_admin, :last_active_at, :last_sign_in_at, :lifetime_value_cents, :longest_streak, :name, :phone, :phone_change_sent_at, :phone_confirmed_at, :plan_name, :raw_app_meta_data, :raw_user_meta_data, :reauthentication_sent_at, :recovery_sent_at, :role, :stripe_subscription_url, :tenant_id, :updated_at]
+  def field_tree, do: [:aud, :banned_until, :confirmation_sent_at, :confirmed_at, :created_at, :current_streak, :deleted_at, :email, :email_confirmed_at, :flagged_conversation_count, :id, :instance_id, :invited_at, :is_creator, :is_super_admin, :last_active_at, :last_sign_in_at, :lifetime_value_cents, :longest_streak, :name, :phone, :phone_change_sent_at, :phone_confirmed_at, :plan_name, :raw_app_meta_data, :raw_user_meta_data, :reauthentication_sent_at, :recovery_sent_at, :role, :stripe_subscription_url, :tenant_id, :updated_at, :member_status, {:program_progress, [:app_id, :completed, :enrolled_at, :last_active_at, :module_count, :module_number, :module_title, :next_activity, :status, :title, :total]}, {:program_story, [:answers, :at, :detail, :kind, :program, :questions, :title]}]
 
   @doc false
   @spec from_json(map() | nil) :: t() | nil
@@ -117,6 +123,7 @@ defmodule OriginsSdk.Accounts.User do
       last_sign_in_at: OriginsSdk.Internal.decode_datetime(map["last_sign_in_at"]),
       lifetime_value_cents: map["lifetime_value_cents"],
       longest_streak: map["longest_streak"],
+      member_status: map["member_status"],
       name: map["name"],
       origin_entities: OriginsSdk.Identity.OriginEntity.from_list(map["origin_entities"]),
       origin_entity_memberships: OriginsSdk.Identity.OriginEntityStaffMembership.from_list(map["origin_entity_memberships"]),
@@ -125,6 +132,8 @@ defmodule OriginsSdk.Accounts.User do
       phone_confirmed_at: OriginsSdk.Internal.decode_datetime(map["phone_confirmed_at"]),
       plan_name: map["plan_name"],
       profile: OriginsSdk.Identity.UserProfile.from_json(map["profile"]),
+      program_progress: map["program_progress"],
+      program_story: map["program_story"],
       raw_app_meta_data: map["raw_app_meta_data"],
       raw_user_meta_data: map["raw_user_meta_data"],
       reauthentication_sent_at: OriginsSdk.Internal.decode_datetime(map["reauthentication_sent_at"]),

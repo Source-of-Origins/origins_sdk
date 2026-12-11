@@ -475,6 +475,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -488,6 +490,8 @@ defmodule OriginsSdk.Accounts do
         "input" => GetMember.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -607,6 +611,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -620,6 +626,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListAllTenants.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -633,6 +641,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -646,6 +656,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListAllUsers.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -686,6 +698,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -699,6 +713,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListConfirmedUsers.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -712,6 +728,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -725,6 +743,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListConsentHistory.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -738,6 +758,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -751,6 +773,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListConsentsForKind.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -764,6 +788,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -777,6 +803,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListCurrentConsents.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -790,6 +818,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -803,6 +833,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListMembers.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -816,6 +848,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -829,6 +863,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListMyTenantGrants.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -846,6 +882,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -859,6 +897,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListMyTenants.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -899,6 +939,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -912,6 +954,8 @@ defmodule OriginsSdk.Accounts do
         "input" => ListWaitlistEntries.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do
@@ -1065,6 +1109,8 @@ defmodule OriginsSdk.Accounts do
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
     * `:metadata_fields` — metadata atoms to include.
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
@@ -1078,6 +1124,8 @@ defmodule OriginsSdk.Accounts do
         "input" => RequestMagicLink.Input.to_json(input),
         "fields" => encode_fields(fields)
       }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
       |> maybe_put("tenant", opts[:tenant])
 
     with {:ok, body} <- Client.run(payload, opts) do

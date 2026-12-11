@@ -8,23 +8,25 @@ defmodule OriginsSdk.Agent.ChatMessage do
     content: String.t(),
     created_at: String.t() | nil,
     id: String.t(),
-    role: String.t()
+    role: String.t(),
+    ui_message_id: String.t() | nil
     }
 
   defstruct [
     :content,
     :created_at,
     :id,
-    :role
+    :role,
+    :ui_message_id
   ]
 
-  @primitive_fields ~w(content created_at id role)a
+  @primitive_fields ~w(content created_at id role ui_message_id)a
 
   @doc "All primitive field atoms — used when caller passes `fields: :all`."
   def primitive_fields, do: @primitive_fields
 
   @doc "Every field as the server's field selector wants it: nested embedded and typed-struct attributes carry their own field lists."
-  def field_tree, do: [:content, :created_at, :id, :role]
+  def field_tree, do: [:content, :created_at, :id, :role, :ui_message_id]
 
   @doc false
   @spec from_json(map() | nil) :: t() | nil
@@ -35,7 +37,8 @@ defmodule OriginsSdk.Agent.ChatMessage do
       content: map["content"],
       created_at: map["created_at"],
       id: map["id"],
-      role: map["role"]
+      role: map["role"],
+      ui_message_id: map["ui_message_id"]
     }
   end
 
