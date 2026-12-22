@@ -43,7 +43,9 @@ defmodule OriginsSdk.Accounts do
   alias OriginsSdk.Accounts.RejectWaitlistEntry
   alias OriginsSdk.Accounts.RequestMagicLink
   alias OriginsSdk.Accounts.RequestOriginMagicLink
+  alias OriginsSdk.Accounts.RequestOriginPasswordReset
   alias OriginsSdk.Accounts.RequestPasswordResetToken
+  alias OriginsSdk.Accounts.ResetPassword
   alias OriginsSdk.Accounts.ResetPasswordWithToken
   alias OriginsSdk.Accounts.SetOwnPassword
   alias OriginsSdk.Accounts.SetOwnPhone
@@ -273,7 +275,8 @@ defmodule OriginsSdk.Accounts do
   @doc """
   Create a real, passwordless user by email, reached by magic link. Upserts
   on email, so a rerun reuses the row and an anonymous one becomes real; a
-  registered account keeps everything else.
+  registered account keeps everything else, its name included. An optional
+  `name` is stored as the new account's full name.
   
 
   ## Options
@@ -1019,7 +1022,10 @@ defmodule OriginsSdk.Accounts do
 
 
   @doc """
-  Register a new user via a waitlist or Origin membership invitation token.
+  Set a password via a waitlist or Origin membership invitation token. A
+  membership token also claims the invited email's existing account when that
+  account has no password, keeping its id and data.
+  
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
@@ -1172,6 +1178,35 @@ defmodule OriginsSdk.Accounts do
 
 
   @doc """
+  Send a password reset for an origin: through its `password_reset.issued`
+  webhook subscription when one is active, the platform email otherwise.
+  
+
+  ## Options
+    * `:fields` — passthrough field list; omitted from the request unless given.
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+
+  The action's declared return is not a single resource, so `data` is
+  returned undecoded (a raw map or list).
+  """
+  def request_origin_password_reset(%RequestOriginPasswordReset.Input{} = input, opts \\ []) do
+    payload =
+      %{
+        "action" => "request_origin_password_reset",
+        "input" => RequestOriginPasswordReset.Input.to_json(input)
+      }
+      |> maybe_put("fields", opts[:fields] && encode_fields(opts[:fields]))
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, & &1, nil)
+    end
+  end
+
+
+  @doc """
   Send password reset instructions to a user if they exist.
 
   ## Options
@@ -1188,6 +1223,33 @@ defmodule OriginsSdk.Accounts do
       %{
         "action" => "request_password_reset_token",
         "input" => RequestPasswordResetToken.Input.to_json(input)
+      }
+      |> maybe_put("fields", opts[:fields] && encode_fields(opts[:fields]))
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, & &1, nil)
+    end
+  end
+
+
+  @doc """
+  Set a new password from a reset token alone; the token names the account.
+
+  ## Options
+    * `:fields` — passthrough field list; omitted from the request unless given.
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+
+  The action's declared return is not a single resource, so `data` is
+  returned undecoded (a raw map or list).
+  """
+  def reset_password(%ResetPassword.Input{} = input, opts \\ []) do
+    payload =
+      %{
+        "action" => "reset_password",
+        "input" => ResetPassword.Input.to_json(input)
       }
       |> maybe_put("fields", opts[:fields] && encode_fields(opts[:fields]))
       |> maybe_put("tenant", opts[:tenant])

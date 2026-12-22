@@ -7,15 +7,16 @@ defmodule OriginsSdk.Accounts.CreateUser do
     @moduledoc "Required arguments for `create_user`."
 
     @type t :: %__MODULE__{
-          email: String.t()
+          email: String.t(),
+          name: String.t() | nil
         }
 
     @enforce_keys [:email]
-    defstruct [:email]
+    defstruct [:email, :name]
 
     @doc false
     def to_json(%__MODULE__{} = input) do
-      %{"email" => input.email}
+      %{"email" => input.email, "name" => input.name}
     end
   end
 

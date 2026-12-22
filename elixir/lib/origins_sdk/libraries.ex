@@ -29,9 +29,6 @@ defmodule OriginsSdk.Libraries do
   alias OriginsSdk.Libraries.Library
   alias OriginsSdk.Libraries.LibraryAccessGrant
   alias OriginsSdk.Libraries.LibraryFile
-  alias OriginsSdk.Libraries.LibraryShellExec
-  alias OriginsSdk.Libraries.LibraryShellListTree
-  alias OriginsSdk.Libraries.LibraryShellRead
   alias OriginsSdk.Libraries.ListForPlaylist
   alias OriginsSdk.Libraries.ListForUser
   alias OriginsSdk.Libraries.ListGithubBranches
@@ -605,87 +602,6 @@ defmodule OriginsSdk.Libraries do
       %{
         "action" => "initiate_github_oauth",
         "input" => InitiateGithubOauth.Input.to_json(input)
-      }
-      |> maybe_put("fields", opts[:fields] && encode_fields(opts[:fields]))
-      |> maybe_put("tenant", opts[:tenant])
-
-    with {:ok, body} <- Client.run(payload, opts) do
-      decode_action_response(body, & &1, nil)
-    end
-  end
-
-
-  @doc """
-  Run a bash command against one or more attached Libraries.
-
-  ## Options
-    * `:fields` — passthrough field list; omitted from the request unless given.
-    * `:metadata_fields` — metadata atoms to include.
-    * `:tenant` — tenant identifier.
-    * `:client` — `%OriginsSdk.Client{}` override.
-
-  The action's declared return is not a single resource, so `data` is
-  returned undecoded (a raw map or list).
-  """
-  def library_shell_exec(%LibraryShellExec.Input{} = input, opts \\ []) do
-    payload =
-      %{
-        "action" => "library_shell_exec",
-        "input" => LibraryShellExec.Input.to_json(input)
-      }
-      |> maybe_put("fields", opts[:fields] && encode_fields(opts[:fields]))
-      |> maybe_put("tenant", opts[:tenant])
-
-    with {:ok, body} <- Client.run(payload, opts) do
-      decode_action_response(body, & &1, nil)
-    end
-  end
-
-
-  @doc """
-  List every file path visible across the given Libraries.
-
-  ## Options
-    * `:fields` — passthrough field list; omitted from the request unless given.
-    * `:metadata_fields` — metadata atoms to include.
-    * `:tenant` — tenant identifier.
-    * `:client` — `%OriginsSdk.Client{}` override.
-
-  The action's declared return is not a single resource, so `data` is
-  returned undecoded (a raw map or list).
-  """
-  def library_shell_list_tree(%LibraryShellListTree.Input{} = input, opts \\ []) do
-    payload =
-      %{
-        "action" => "library_shell_list_tree",
-        "input" => LibraryShellListTree.Input.to_json(input)
-      }
-      |> maybe_put("fields", opts[:fields] && encode_fields(opts[:fields]))
-      |> maybe_put("tenant", opts[:tenant])
-
-    with {:ok, body} <- Client.run(payload, opts) do
-      decode_action_response(body, & &1, nil)
-    end
-  end
-
-
-  @doc """
-  Read a single file from one of the given Libraries.
-
-  ## Options
-    * `:fields` — passthrough field list; omitted from the request unless given.
-    * `:metadata_fields` — metadata atoms to include.
-    * `:tenant` — tenant identifier.
-    * `:client` — `%OriginsSdk.Client{}` override.
-
-  The action's declared return is not a single resource, so `data` is
-  returned undecoded (a raw map or list).
-  """
-  def library_shell_read(%LibraryShellRead.Input{} = input, opts \\ []) do
-    payload =
-      %{
-        "action" => "library_shell_read",
-        "input" => LibraryShellRead.Input.to_json(input)
       }
       |> maybe_put("fields", opts[:fields] && encode_fields(opts[:fields]))
       |> maybe_put("tenant", opts[:tenant])

@@ -52,6 +52,7 @@ defmodule OriginsSdk.Apps do
   alias OriginsSdk.Apps.GetProgramAssessment
   alias OriginsSdk.Apps.GetProgramTest
   alias OriginsSdk.Apps.GetProgramTestCredentials
+  alias OriginsSdk.Apps.GrantAccess
   alias OriginsSdk.Apps.GrantPlanEntitlement
   alias OriginsSdk.Apps.InheritedTheme
   alias OriginsSdk.Apps.InitializePersonalization
@@ -63,6 +64,7 @@ defmodule OriginsSdk.Apps do
   alias OriginsSdk.Apps.ListAppsForOriginAndType
   alias OriginsSdk.Apps.ListAssessmentResponsesForEnrollment
   alias OriginsSdk.Apps.ListBlocks
+  alias OriginsSdk.Apps.ListMemberAccess
   alias OriginsSdk.Apps.ListMemberPurchases
   alias OriginsSdk.Apps.ListMyEntitlements
   alias OriginsSdk.Apps.ListPlans
@@ -82,6 +84,7 @@ defmodule OriginsSdk.Apps do
   alias OriginsSdk.Apps.Purchase
   alias OriginsSdk.Apps.ReactivateEnrollment
   alias OriginsSdk.Apps.RegeneratePersonalization
+  alias OriginsSdk.Apps.RemoveAccess
   alias OriginsSdk.Apps.RestoreAppVersion
   alias OriginsSdk.Apps.ResumeEnrollment
   alias OriginsSdk.Apps.SaveAppContent
@@ -91,6 +94,7 @@ defmodule OriginsSdk.Apps do
   alias OriginsSdk.Apps.StartProgramTestRun
   alias OriginsSdk.Apps.SyncAssessmentProgress
   alias OriginsSdk.Apps.Template
+  alias OriginsSdk.Apps.UncompleteActivityStep
   alias OriginsSdk.Apps.UnpublishApp
   alias OriginsSdk.Apps.UpdateApp
   alias OriginsSdk.Apps.UpdatePlan
@@ -1111,6 +1115,32 @@ defmodule OriginsSdk.Apps do
 
 
   @doc """
+  Give a member of the acting tenant a plan by hand: the rows a sale of it opens, marked as a grant.
+
+  ## Options
+    * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+  """
+  def grant_access(%GrantAccess.Input{} = input, opts \\ []) do
+    fields = normalize_fields(opts[:fields] || :all, CourseEntitlement)
+
+    payload =
+      %{
+        "action" => "grant_access",
+        "input" => GrantAccess.Input.to_json(input),
+        "fields" => encode_fields(fields)
+      }
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, &CourseEntitlement.from_list/1, nil)
+    end
+  end
+
+
+  @doc """
   Grant (or refresh) a plan-level entitlement, for a plan that unlocks no apps.
 
   ## Options
@@ -1423,6 +1453,36 @@ defmodule OriginsSdk.Apps do
 
     with {:ok, body} <- Client.run(payload, opts) do
       decode_action_response(body, &Block.from_list/1, nil)
+    end
+  end
+
+
+  @doc """
+  Every entitlement one member holds or held, sales and grants, newest first.
+
+  ## Options
+    * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:filter` — a filter map over the resource's public fields, e.g. `%{status: %{eq: "active"}}`.
+    * `:sort` — a sort string, e.g. `"created_at,-id"`.
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+  """
+  def list_member_access(%ListMemberAccess.Input{} = input, opts \\ []) do
+    fields = normalize_fields(opts[:fields] || :all, CourseEntitlement)
+
+    payload =
+      %{
+        "action" => "list_member_access",
+        "input" => ListMemberAccess.Input.to_json(input),
+        "fields" => encode_fields(fields)
+      }
+      |> maybe_put("filter", opts[:filter])
+      |> maybe_put("sort", opts[:sort])
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, &CourseEntitlement.from_list/1, nil)
     end
   end
 
@@ -1901,6 +1961,36 @@ defmodule OriginsSdk.Apps do
 
 
   @doc """
+  End a grant given by hand. Sales are left to Stripe. An ended grant keeps its first end.
+
+  `identity` picks the record, as one of:
+    * the `id` value
+
+  ## Options
+    * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+  """
+  def remove_access(identity, %RemoveAccess.Input{} = input, opts \\ []) do
+    fields = normalize_fields(opts[:fields] || :all, CourseEntitlement)
+
+    payload =
+      %{
+        "action" => "remove_access",
+        "identity" => identity,
+        "input" => RemoveAccess.Input.to_json(input),
+        "fields" => encode_fields(fields)
+      }
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, &CourseEntitlement.from_json/1, nil)
+    end
+  end
+
+
+  @doc """
   Restore content from a document version snapshot
 
   `identity` picks the record, as one of:
@@ -2123,6 +2213,36 @@ defmodule OriginsSdk.Apps do
 
     with {:ok, body} <- Client.run(payload, opts) do
       decode_action_response(body, &AssessmentResponse.from_json/1, nil)
+    end
+  end
+
+
+  @doc """
+  Run the `uncomplete_activity_step` action.
+
+  `identity` picks the record, as one of:
+    * the `id` value
+
+  ## Options
+    * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+  """
+  def uncomplete_activity_step(identity, %UncompleteActivityStep.Input{} = input, opts \\ []) do
+    fields = normalize_fields(opts[:fields] || :all, CourseActivityCompletion)
+
+    payload =
+      %{
+        "action" => "uncomplete_activity_step",
+        "identity" => identity,
+        "input" => UncompleteActivityStep.Input.to_json(input),
+        "fields" => encode_fields(fields)
+      }
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, &CourseActivityCompletion.from_json/1, nil)
     end
   end
 

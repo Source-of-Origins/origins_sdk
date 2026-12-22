@@ -143,7 +143,7 @@ defmodule OriginsSdk.Agent do
 
 
   @doc """
-  Queue one line for a learner's next coach turn on an origin.
+  Queue one line for a learner's next coach turn on an origin; `wake` makes the coach reply now.
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).

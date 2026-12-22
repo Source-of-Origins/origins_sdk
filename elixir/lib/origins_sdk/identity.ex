@@ -54,10 +54,7 @@ defmodule OriginsSdk.Identity do
   alias OriginsSdk.Identity.UserProfile
 
   @doc """
-  Accept an invitation
-
-  `identity` picks the record, as one of:
-    * the `id` value
+  Accept the invitation an emailed token names, as the signed-in user.
 
   ## Options
     * `:fields` — fields to return (default: `:all` primitive fields).
@@ -65,13 +62,12 @@ defmodule OriginsSdk.Identity do
     * `:tenant` — tenant identifier.
     * `:client` — `%OriginsSdk.Client{}` override.
   """
-  def accept_membership_invitation(identity, %AcceptMembershipInvitation.Input{} = input, opts \\ []) do
+  def accept_membership_invitation(%AcceptMembershipInvitation.Input{} = input, opts \\ []) do
     fields = normalize_fields(opts[:fields] || :all, OriginEntityStaffMembership)
 
     payload =
       %{
         "action" => "accept_membership_invitation",
-        "identity" => identity,
         "input" => AcceptMembershipInvitation.Input.to_json(input),
         "fields" => encode_fields(fields)
       }

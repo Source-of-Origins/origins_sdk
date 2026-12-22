@@ -6,21 +6,23 @@ defmodule OriginsSdk.Agent.TurnState do
 
   @type t :: %__MODULE__{
     running: boolean(),
-    stale_at: DateTime.t() | nil
+    stale_at: DateTime.t() | nil,
+    waking: boolean()
     }
 
   defstruct [
     :running,
-    :stale_at
+    :stale_at,
+    :waking
   ]
 
-  @primitive_fields ~w(running stale_at)a
+  @primitive_fields ~w(running stale_at waking)a
 
   @doc "All primitive field atoms — used when caller passes `fields: :all`."
   def primitive_fields, do: @primitive_fields
 
   @doc "Every field as the server's field selector wants it: nested embedded and typed-struct attributes carry their own field lists."
-  def field_tree, do: [:running, :stale_at]
+  def field_tree, do: [:running, :stale_at, :waking]
 
   @doc false
   @spec from_json(map() | nil) :: t() | nil
@@ -29,7 +31,8 @@ defmodule OriginsSdk.Agent.TurnState do
   def from_json(map) when is_map(map) do
     %__MODULE__{
       running: map["running"],
-      stale_at: OriginsSdk.Internal.decode_datetime(map["stale_at"])
+      stale_at: OriginsSdk.Internal.decode_datetime(map["stale_at"]),
+      waking: map["waking"]
     }
   end
 

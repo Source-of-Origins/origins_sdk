@@ -7,15 +7,15 @@ defmodule OriginsSdk.Identity.AcceptMembershipInvitation do
     @moduledoc "Required arguments for `accept_membership_invitation`."
 
     @type t :: %__MODULE__{
-          user_id: String.t()
+          invitation_token: String.t()
         }
 
-    @enforce_keys [:user_id]
-    defstruct [:user_id]
+    @enforce_keys [:invitation_token]
+    defstruct [:invitation_token]
 
     @doc false
     def to_json(%__MODULE__{} = input) do
-      %{"user_id" => input.user_id}
+      %{"invitation_token" => input.invitation_token}
     end
   end
 

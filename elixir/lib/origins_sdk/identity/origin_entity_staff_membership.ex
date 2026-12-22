@@ -9,7 +9,6 @@ defmodule OriginsSdk.Identity.OriginEntityStaffMembership do
     created_at: DateTime.t(),
     expires_at: DateTime.t() | nil,
     id: String.t(),
-    invitation_token: String.t() | nil,
     invited_by: String.t() | nil,
     invited_email: String.t() | nil,
     joined_at: DateTime.t(),
@@ -27,7 +26,6 @@ defmodule OriginsSdk.Identity.OriginEntityStaffMembership do
     :created_at,
     :expires_at,
     :id,
-    :invitation_token,
     :invited_by,
     :invited_email,
     :joined_at,
@@ -40,13 +38,13 @@ defmodule OriginsSdk.Identity.OriginEntityStaffMembership do
     :user_id
   ]
 
-  @primitive_fields ~w(accepted_at created_at expires_at id invitation_token invited_by invited_email joined_at origin_entity_id role status updated_at user_id)a
+  @primitive_fields ~w(accepted_at created_at expires_at id invited_by invited_email joined_at origin_entity_id role status updated_at user_id)a
 
   @doc "All primitive field atoms — used when caller passes `fields: :all`."
   def primitive_fields, do: @primitive_fields
 
   @doc "Every field as the server's field selector wants it: nested embedded and typed-struct attributes carry their own field lists."
-  def field_tree, do: [:accepted_at, :created_at, :expires_at, :id, :invitation_token, :invited_by, :invited_email, :joined_at, :origin_entity_id, :role, :status, :updated_at, :user_id]
+  def field_tree, do: [:accepted_at, :created_at, :expires_at, :id, :invited_by, :invited_email, :joined_at, :origin_entity_id, :role, :status, :updated_at, :user_id]
 
   @doc false
   @spec from_json(map() | nil) :: t() | nil
@@ -58,7 +56,6 @@ defmodule OriginsSdk.Identity.OriginEntityStaffMembership do
       created_at: OriginsSdk.Internal.decode_datetime(map["created_at"]),
       expires_at: OriginsSdk.Internal.decode_datetime(map["expires_at"]),
       id: map["id"],
-      invitation_token: map["invitation_token"],
       invited_by: map["invited_by"],
       invited_email: map["invited_email"],
       joined_at: OriginsSdk.Internal.decode_datetime(map["joined_at"]),
