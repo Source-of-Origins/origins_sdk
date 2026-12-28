@@ -59,6 +59,7 @@ defmodule OriginsSdk.Accounts do
   alias OriginsSdk.Accounts.StartTenantSession
   alias OriginsSdk.Accounts.SubmitWaitlistEntry
   alias OriginsSdk.Accounts.Tenant
+  alias OriginsSdk.Accounts.UpdateMember
   alias OriginsSdk.Accounts.User
   alias OriginsSdk.Accounts.WaitlistEntry
 
@@ -1518,6 +1519,36 @@ defmodule OriginsSdk.Accounts do
 
     with {:ok, body} <- Client.run(payload, opts) do
       decode_action_response(body, &WaitlistEntry.from_json/1, nil)
+    end
+  end
+
+
+  @doc """
+  Set a member's name and email. Sign-in links go to the new address.
+
+  `identity` picks the record, as one of:
+    * the `id` value
+
+  ## Options
+    * `:fields` — fields to return (default: `:all` primitive fields).
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+  """
+  def update_member(identity, %UpdateMember.Input{} = input, opts \\ []) do
+    fields = normalize_fields(opts[:fields] || :all, User)
+
+    payload =
+      %{
+        "action" => "update_member",
+        "identity" => identity,
+        "input" => UpdateMember.Input.to_json(input),
+        "fields" => encode_fields(fields)
+      }
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, &User.from_json/1, nil)
     end
   end
 
