@@ -13,6 +13,7 @@ defmodule OriginsSdk.Accounts do
   alias OriginsSdk.Accounts.CreateTenantForUser
   alias OriginsSdk.Accounts.CreateTenantStripePrice
   alias OriginsSdk.Accounts.CreateUser
+  alias OriginsSdk.Accounts.DeleteMember
   alias OriginsSdk.Accounts.DeleteOwnAccount
   alias OriginsSdk.Accounts.DeleteWaitlistEntry
   alias OriginsSdk.Accounts.GetBillingSubscription
@@ -299,6 +300,33 @@ defmodule OriginsSdk.Accounts do
 
     with {:ok, body} <- Client.run(payload, opts) do
       decode_action_response(body, &User.from_json/1, nil)
+    end
+  end
+
+
+  @doc """
+  Mark a member of the key's tenant for deletion and sign them out everywhere.
+
+  ## Options
+    * `:fields` — passthrough field list; omitted from the request unless given.
+    * `:metadata_fields` — metadata atoms to include.
+    * `:tenant` — tenant identifier.
+    * `:client` — `%OriginsSdk.Client{}` override.
+
+  The action's declared return is not a single resource, so `data` is
+  returned undecoded (a raw map or list).
+  """
+  def delete_member(%DeleteMember.Input{} = input, opts \\ []) do
+    payload =
+      %{
+        "action" => "delete_member",
+        "input" => DeleteMember.Input.to_json(input)
+      }
+      |> maybe_put("fields", opts[:fields] && encode_fields(opts[:fields]))
+      |> maybe_put("tenant", opts[:tenant])
+
+    with {:ok, body} <- Client.run(payload, opts) do
+      decode_action_response(body, & &1, nil)
     end
   end
 
